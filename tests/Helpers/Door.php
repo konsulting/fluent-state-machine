@@ -4,12 +4,10 @@ namespace Tests\Helpers;
 
 class Door
 {
-    public $state;
     protected $stateMachine;
 
-    public function __construct($state)
+    public function __construct(public $state)
     {
-        $this->state = $state;
         $this->stateMachine = new AttachedStateMachine($this);
     }
 

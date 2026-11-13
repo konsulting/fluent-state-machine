@@ -14,12 +14,12 @@ class Transitions implements Countable, IteratorAggregate
     /** @var TransitionFactory $transitionFactory */
     protected $transitionFactory;
 
-    public function __construct(TransitionFactory $transitionFactory = null)
+    public function __construct(?TransitionFactory $transitionFactory = null)
     {
         $this->setTransitionFactory($transitionFactory);
     }
 
-    public function setTransitionFactory(TransitionFactory $transitionFactory = null)
+    public function setTransitionFactory(?TransitionFactory $transitionFactory = null)
     {
         $this->transitionFactory = $transitionFactory ?: new TransitionFactory;
 
@@ -74,9 +74,7 @@ class Transitions implements Countable, IteratorAggregate
      */
     public function findByName($name)
     {
-        return array_values(array_filter($this->transitions, function ($transition) use ($name) {
-            return $transition->name == $name;
-        }))[0] ?? null;
+        return array_first(array_filter($this->transitions, fn($transition) => $transition->name == $name)) ?? null;
     }
 
     /**
@@ -84,9 +82,7 @@ class Transitions implements Countable, IteratorAggregate
      */
     public function findAvailableByName($name)
     {
-        return array_values(array_filter($this->transitions, function ($transition) use ($name) {
-            return $transition->name == $name && $transition->isAvailable();
-        }))[0] ?? null;
+        return array_first(array_filter($this->transitions, fn($transition) => $transition->name == $name && $transition->isAvailable())) ?? null;
     }
 
     /**
@@ -94,9 +90,7 @@ class Transitions implements Countable, IteratorAggregate
      */
     public function findByRoute($from, $to)
     {
-        return array_values(array_filter($this->transitions, function ($transition) use ($from, $to) {
-            return $transition->from == $from && $transition->to == $to;
-        }))[0] ?? null;
+        return array_first(array_filter($this->transitions, fn($transition) => $transition->from == $from && $transition->to == $to)) ?? null;
     }
 
     public function count(): int

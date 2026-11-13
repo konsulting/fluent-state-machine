@@ -22,9 +22,7 @@ class TransitionTest extends TestCase
         $transition = Transition::fluent($this->getStateMachine(), 'open')
             ->from('closed')
             ->to('open')
-            ->calls(function () {
-                return "Opening";
-            });
+            ->calls(fn() => "Opening");
 
         $description = $transition->describe();
         $this->assertSame('open', $description['name']);
@@ -41,9 +39,7 @@ class TransitionTest extends TestCase
             'name' => 'open',
             'from' => 'closed',
             'to' => 'open',
-            'calls' => function () {
-                return "Opening";
-            }
+            'calls' => fn() => "Opening"
         ]);
 
         $description = $transition->describe();

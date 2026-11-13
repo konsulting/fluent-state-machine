@@ -30,13 +30,13 @@ class StateMachine
      * through a Transitions object with a custom Transition Factory.
      * This allows us more control when constructing transitions.
      */
-    public function __construct(array $states = [], Transitions $transitions = null)
+    public function __construct(array $states = [], ?Transitions $transitions = null)
     {
         $this->setTransitions($transitions);
         $this->setStates($states);
     }
 
-    public function setTransitions(Transitions $transitions = null)
+    public function setTransitions(?Transitions $transitions = null)
     {
         $this->transitions = $transitions ?: new Transitions;
         $this->transitions->setStateMachine($this);
@@ -147,7 +147,7 @@ class StateMachine
      * @return mixed
      * @throws TransitionFailed
      */
-    public function transition($name, callable $callback = null, callable $failedCallback = null)
+    public function transition($name, ?callable $callback = null, ?callable $failedCallback = null)
     {
         $transition = $name instanceof Transition ? $name : $this->transitions->findAvailableByName($name);
 
@@ -167,7 +167,7 @@ class StateMachine
      * @return mixed
      * @throws TransitionFailed
      */
-    public function transitionTo($state, callable $callback = null, callable $failedCallback = null)
+    public function transitionTo($state, ?callable $callback = null, ?callable $failedCallback = null)
     {
         $transition = $this->transitions->findByRoute($this->currentState, $state);
 

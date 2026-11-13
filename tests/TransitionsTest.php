@@ -27,8 +27,8 @@ class TransitionsTest extends TestCase
         $stateMachine = $this->getStateMachine();
         $transitions = (new Transitions)->setStateMachine($stateMachine);
 
-        $open = (new Transition($stateMachine, 'open'))->from('closed')->to('open');
-        $close = (new Transition($stateMachine, 'close'))->from('open')->to('closed');
+        $open = new Transition($stateMachine, 'open')->from('closed')->to('open');
+        $close = new Transition($stateMachine, 'close')->from('open')->to('closed');
 
         $transitions->push($open)->push($close);
 
@@ -42,9 +42,9 @@ class TransitionsTest extends TestCase
         $stateMachine = $this->getStateMachine()->setCurrentState('open');
         $transitions = (new Transitions)->setStateMachine($stateMachine);
 
-        $open = (new Transition($stateMachine, 'open'))->from('closed')->to('open');
-        $stayOpen = (new Transition($stateMachine, 'open'))->from('open')->to('open');
-        $close = (new Transition($stateMachine, 'close'))->from('open')->to('closed');
+        $open = new Transition($stateMachine, 'open')->from('closed')->to('open');
+        $stayOpen = new Transition($stateMachine, 'open')->from('open')->to('open');
+        $close = new Transition($stateMachine, 'close')->from('open')->to('closed');
 
         $transitions->push($open)->push($stayOpen)->push($close);
 
@@ -57,7 +57,7 @@ class TransitionsTest extends TestCase
         $stateMachine = $this->getStateMachine();
         $transitions = (new Transitions)->setStateMachine($stateMachine);
 
-        $transitions->push((new Transition($stateMachine, 'open'))->from('closed'));
+        $transitions->push(new Transition($stateMachine, 'open')->from('closed'));
         $transitions->push((new Transition($stateMachine, 'open')));
 
         $this->assertCount(2, $transitions);

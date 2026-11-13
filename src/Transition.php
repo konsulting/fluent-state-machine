@@ -56,7 +56,7 @@ class Transition
             extract($name);
         }
 
-        return (new static($stateMachine, $name))->from($from)->to($to)->calls($calls);
+        return new static($stateMachine, $name)->from($from)->to($to)->calls($calls);
     }
 
     /**
@@ -190,7 +190,7 @@ class Transition
      * @throws \Konsulting\StateMachine\Exceptions\TransitionFailed
      * @throws \Konsulting\StateMachine\Exceptions\TransitionNotAvailable
      */
-    public function apply(callable $callback = null, callable $failedCallback = null)
+    public function apply(?callable $callback = null, ?callable $failedCallback = null)
     {
         try {
             if (!$this->isAvailable()) {
