@@ -8,7 +8,7 @@ use Konsulting\StateMachine\Transitions;
 
 class TransitionsTest extends TestCase
 {
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itCanAddATransition()
     {
         $stateMachine = $this->getStateMachine();
@@ -21,7 +21,7 @@ class TransitionsTest extends TestCase
         $this->assertCount(1, $transitions);
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillFindATransitionByNameOrRoute()
     {
         $stateMachine = $this->getStateMachine();
@@ -36,7 +36,7 @@ class TransitionsTest extends TestCase
         $this->assertEquals($open, $transitions->findByRoute('closed', 'open'));
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillFindAnAvailableTransitionByName()
     {
         $stateMachine = $this->getStateMachine()->setCurrentState('open');
@@ -51,7 +51,7 @@ class TransitionsTest extends TestCase
         $this->assertEquals($stayOpen, $transitions->findAvailableByName('open'));
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillAcceptTransitionsWithDuplicateNames()
     {
         $stateMachine = $this->getStateMachine();
@@ -63,7 +63,7 @@ class TransitionsTest extends TestCase
         $this->assertCount(2, $transitions);
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWontAcceptTransitionsWithDuplicateRoutes()
     {
         $this->expectException(DuplicateTransitionRoute::class);

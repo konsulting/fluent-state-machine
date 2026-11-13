@@ -6,7 +6,7 @@ use Konsulting\StateMachine\Exceptions\TransitionFailed;
 
 class AttachableStateMachineTest extends TestCase
 {
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillBuildAStateMachineAsDefined()
     {
         $stateMachine = new Helpers\AttachedStateMachine(new Helpers\TestModel);
@@ -17,7 +17,7 @@ class AttachableStateMachineTest extends TestCase
         $this->assertEquals('open', $stateMachine->getCurrentState());
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function doorCanOpen()
     {
         $door = new Helpers\Door('closed');
@@ -26,7 +26,7 @@ class AttachableStateMachineTest extends TestCase
         $this->assertEquals('open', $door->state);
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function doorCannotClose()
     {
         $this->expectException(TransitionFailed::class);

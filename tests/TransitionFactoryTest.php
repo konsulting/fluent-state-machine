@@ -10,7 +10,7 @@ use Konsulting\StateMachine\Transitions;
 
 class TransitionFactoryTest extends TestCase
 {
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillMakeATransitionFluently()
     {
         $factory = $this->getFactory();
@@ -25,7 +25,7 @@ class TransitionFactoryTest extends TestCase
         ], $transition->describe());
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillMakeATransitionDeclaratively()
     {
         $factory = $this->getFactory();
@@ -40,7 +40,7 @@ class TransitionFactoryTest extends TestCase
         ], $transition->describe());
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWontMakeATransitionWithoutAStateMachine()
     {
         $this->expectException(StateMachineException::class);

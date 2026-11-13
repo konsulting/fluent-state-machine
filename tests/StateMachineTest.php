@@ -7,13 +7,13 @@ use Symfony\Component\EventDispatcher\EventDispatcher;
 
 class StateMachineTest extends TestCase
 {
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itCanHaveASetOfStates()
     {
         $this->assertEquals(['closed', 'open'], $this->getStateMachine()->getStates());
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itCanAddTransitions()
     {
         $stateMachine = $this->getStateMachine();
@@ -26,7 +26,7 @@ class StateMachineTest extends TestCase
         $this->assertCount(2, $stateMachine->getTransitions());
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function transitionsAreCorrectlyAllowedOrNot()
     {
         $stateMachine = $this->getStateMachine();
@@ -43,7 +43,7 @@ class StateMachineTest extends TestCase
         $this->assertFalse($stateMachine->canTransitionTo('closed'));
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillApplyATransition()
     {
         $data = [];
@@ -56,7 +56,7 @@ class StateMachineTest extends TestCase
         $this->assertEquals(['Opening'], $data);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillApplyATransitionToAModelInACallback()
     {
         $stateMachine = $this->getStateMachineWithModel();
@@ -68,7 +68,7 @@ class StateMachineTest extends TestCase
         $this->assertEquals('Opening up', $stateMachine->getModel()->record);
     }
 
-    /** @test */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillApplyATransitionToAModelDirectly()
     {
         $stateMachine = $this->getStateMachineWithModel();
@@ -78,7 +78,7 @@ class StateMachineTest extends TestCase
         $this->assertEquals('Opening', $stateMachine->getModel()->record);
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillFireEvents()
     {
         $stateMachine = $this->getStateMachineWithModel()->setEventDispatcher($bus = new EventDispatcher);
@@ -101,7 +101,7 @@ class StateMachineTest extends TestCase
         ], $heard);
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillRunACallback()
     {
         $state = 'I am closed';
@@ -116,7 +116,7 @@ class StateMachineTest extends TestCase
         $this->assertEquals('I am open', $state);
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function aFailureDuringTransitionWillReturnThrowATransitionFailedException()
     {
         $this->expectException(TransitionFailed::class);
@@ -130,7 +130,7 @@ class StateMachineTest extends TestCase
         });
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillRunAFailedCallback()
     {
         $state = 'I am closed';
@@ -149,7 +149,7 @@ class StateMachineTest extends TestCase
         $this->assertEquals('I got stuck', $state);
     }
 
-    /** @test **/
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillTransitionToAStateIfPossible()
     {
         $stateMachine = $this->getStateMachine();
@@ -160,7 +160,7 @@ class StateMachineTest extends TestCase
         $this->assertEquals('open', $stateMachine->getCurrentState());
     }
 
-    /** @test * */
+    #[\PHPUnit\Framework\Attributes\Test]
     public function itWillNotTransitionToAStateIfNotPossible()
     {
         $this->expectException(TransitionFailed::class);
