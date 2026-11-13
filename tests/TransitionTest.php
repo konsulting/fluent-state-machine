@@ -81,4 +81,29 @@ class TransitionTest extends TestCase
 
         $this->assertEquals('Opening', $transition->describe()['calls']());
     }
+
+    #[\PHPUnit\Framework\Attributes\Test]
+    #[\PHPUnit\Framework\Attributes\DataProvider('callableNames')]
+    public function itCamelizesCallableNamesLikeStringyDid(string $name, string $method)
+    {
+        $transition = Transition::fluent($this->getStateMachine()->setModel(new Helpers\TestModel), 'open')
+            ->from('closed')
+            ->to('open')
+            ->calls($name);
+
+        $this->assertSame($method, $transition->describe()['calls'][1]);
+    }
+
+    public static function callableNames(): array
+    {
+        return [
+            ['open-door', 'openDoor'],
+            ['open_door', 'openDoor'],
+            ['open door', 'openDoor'],
+            ['  Open-Door ', 'openDoor'],
+            ['_-open', 'open'],
+            ['checkOrderIsPaid', 'checkOrderIsPaid'],
+            ['step2go', 'step2Go'],
+        ];
+    }
 }

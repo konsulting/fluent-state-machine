@@ -9,7 +9,6 @@
     ],
     "require": {
         "php": "^8.5",
-        "danielstjules/stringy": "^3.1",
         "symfony/event-dispatcher": "^6.0|^7.0|^8.0"
     },
     "require-dev": {

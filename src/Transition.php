@@ -7,7 +7,6 @@ use Konsulting\StateMachine\Exceptions\StateNotDefined;
 use Konsulting\StateMachine\Exceptions\TransitionFailed;
 use Konsulting\StateMachine\Exceptions\TransitionNotAvailable;
 use Konsulting\StateMachine\Exceptions\TransitionNotNamed;
-use Stringy\Stringy;
 
 /**
  * @property-read string from
@@ -88,7 +87,7 @@ class Transition
      */
     protected function makeCallable($name)
     {
-        $methodName = (string) Stringy::create($name)->camelize();
+        $methodName = $this->camelize($name);
 
         if (! $this->stateMachine->hasModel()) {
             throw new NoModelAvailableForMethod($methodName);
@@ -179,7 +178,7 @@ class Transition
             return $this->{$name};
         }
 
-        throw new \RuntimeException(__CLASS__ . "::{$name} is not accessible");
+        throw new \RuntimeException(static::class . "::{$name} is not accessible");
     }
 
     /**
@@ -239,5 +238,17 @@ class Transition
         $this->useDefaultCallable = !! $value;
 
         return $this;
+    }
+
+    /**
+     * Matches the camelize() of the abandoned danielstjules/stringy package this replaced,
+     * so existing callable names keep resolving to the same model methods.
+     */
+    protected function camelize(string $name): string
+    {
+        $name = preg_replace('/^[-_]+/', '', mb_lcfirst(trim($name)));
+        $name = preg_replace_callback('/[-_\s]+(.)?/u', fn ($m) => mb_strtoupper($m[1] ?? ''), $name);
+
+        return preg_replace_callback('/\d+(.)?/u', fn ($m) => mb_strtoupper($m[0]), $name);
     }
 }
